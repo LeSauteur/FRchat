@@ -87,7 +87,13 @@ export async function checkReadability(browser, url, fixture) {
         await page.locator(".post-card").first().waitFor();
         assert.deepEqual(
           await page.locator(".bottom-nav a").allTextContents(),
-          ["Новости", "Календарь", "Документы", "Инструменты"],
+          [
+            "Новости",
+            "Календарь",
+            "Документы",
+            "Франшизная папка",
+            "Инструменты",
+          ],
         );
         assert.equal(
           await page.locator('.sidebar nav a[href="#/files"]').count(),

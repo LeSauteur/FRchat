@@ -23,3 +23,5 @@ jobs:
         run: npm run test:workspace
       - name: Check imported instruction, search, filters and forms
         run: npm run test:instruction
+      - name: Check encrypted franchise library on synthetic data
+        run: npm run test:library

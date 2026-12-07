@@ -8,6 +8,7 @@ import {
 } from "../src/lib/workspace.mjs";
 import { GitDataWriter, moscowStamp } from "../src/lib/writer.mjs";
 import { dayKey } from "../src/lib/dates.mjs";
+import { encryptedObject } from "../src/lib/crypto.mjs";
 export function syntheticPdf() {
   const stream =
     "BT /F1 18 Tf 50 740 Td (Synthetic workspace document) Tj 0 -30 Td /F1 12 Tf (Preview only. No real company data.) Tj ET";
@@ -82,6 +83,62 @@ export async function createWorkspaceFixture() {
   const fixture = await createAdminFixture({
     additionalPosts: [...materials, settings],
   });
+  const library = {
+    schema: "frchat-library/1",
+    categories: [
+      { id: "contracts", name: "Договоры и шаблоны" },
+      { id: "recruitment", name: "Подбор и адаптация сотрудников" },
+      { id: "brand", name: "Бренд и фирменный стиль" },
+    ],
+    documents: [
+      [
+        "example-contract",
+        "Учебный договор с покупателем",
+        "contracts",
+        "docx",
+      ],
+      [
+        "example-onboarding",
+        "Учебный чек-лист адаптации сотрудника",
+        "recruitment",
+        "pdf",
+      ],
+      ["example-brand", "Учебный макет фирменного бланка", "brand", "cdr"],
+      ["example-video", "Учебное видео: работа с шаблоном", "contracts", "mp4"],
+    ].map(([id, title, category_id, ext], i) => ({
+      id,
+      title,
+      category_id,
+      ext,
+      name: title + "." + ext,
+      url: `https://example.org/library/${id}`,
+      resource_id: id,
+      visibility: "visible",
+      tags: ["учебный материал"],
+      locations: ["/Учебные материалы/" + id],
+      outdated: i === 2,
+      archived: i === 3,
+    })),
+  };
+  const encrypted = await encryptedObject(
+    library,
+    fixture.key,
+    fixture.manifest.key_epoch,
+    "franchise-library:catalog",
+  );
+  fixture.libraryFiles = new Map([
+    [
+      "manifest.json",
+      new TextEncoder().encode(
+        JSON.stringify({
+          schema: "frchat-library-manifest/1",
+          key_epoch: fixture.manifest.key_epoch,
+          catalog: encrypted.ref,
+        }),
+      ),
+    ],
+    [encrypted.ref.path, encrypted.bytes],
+  ]);
   const writer = new GitDataWriter({
     request: fixture.backend.request,
     key: fixture.key,

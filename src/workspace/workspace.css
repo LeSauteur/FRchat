@@ -790,3 +790,39 @@
     min-height: 48px;
   }
 }
+
+.library-card {
+  overflow-wrap: anywhere;
+}
+.library-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.library-card h3 a:hover {
+  text-decoration: underline;
+}
+.library-original {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration: none;
+}
+.library-search-results {
+  margin-top: 28px;
+}
+@media (max-width: 760px) {
+  .franchise-library .document-categories {
+    max-height: 320px;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .bottom-nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+  .bottom-nav a[href="#/franchise-library"] span {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+}

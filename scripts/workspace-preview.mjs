@@ -32,6 +32,17 @@ export async function startWorkspacePreview(port = 4185) {
           dailyTaskHome: "https://lesauteur.github.io/domian-7-days/",
         });
       if (path === "/__preview/days.json") return json(fixture.dailyData);
+      if (path.startsWith("/franchise-library/")) {
+        const key = path.slice("/franchise-library/".length),
+          bytes = fixture.libraryFiles.get(key);
+        return send(
+          bytes ? 200 : 404,
+          key === "manifest.json"
+            ? "application/json"
+            : "application/octet-stream",
+          bytes ? Buffer.from(bytes) : "Not found",
+        );
+      }
       if (path === "/__preview/bridge.js")
         return send(
           200,

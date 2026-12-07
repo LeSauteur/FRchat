@@ -1,0 +1,120 @@
+{
+  "schema": "frchat-library-import-summary/1",
+  "source_count": 657,
+  "imported": 501,
+  "excluded": 156,
+  "exclusion_reasons": {
+    "review-delete": 156
+  },
+  "technical_repeats": 0,
+  "requires_classification": 1,
+  "present_files": 493,
+  "availability_unconfirmed": 8,
+  "source_scanned_at": "2026-12-07T09:54:06.466Z",
+  "decisions_updated_at": "2026-10-06T14:11:23.109Z",
+  "provenance": {
+    "review_repo": "LeSauteur/FrDomianReview",
+    "review_commit": "b221109e608f45adfce73e5ed11efd5948bbc09c",
+    "decisions_repo": "LeSauteur/FrDomianReview-data",
+    "decisions_commit": "3cbf86fe53d1766f9e077a2e154b6941f4bc830c",
+    "disk_scan": "read-only public Yandex Disk API, 135 folders, 493 present files",
+    "review_policy": "one active DELETE vote excludes; conflicts, DUPLICATE and reversible quarantine retained"
+  },
+  "categories": [
+    {
+      "id": "franchise",
+      "name": "Управление франшизой",
+      "count": 3
+    },
+    {
+      "id": "opening",
+      "name": "Открытие и развитие офиса",
+      "count": 16
+    },
+    {
+      "id": "management",
+      "name": "Управление офисом",
+      "count": 9
+    },
+    {
+      "id": "hr",
+      "name": "Персонал и мотивация",
+      "count": 10
+    },
+    {
+      "id": "recruitment",
+      "name": "Подбор и адаптация сотрудников",
+      "count": 32
+    },
+    {
+      "id": "education",
+      "name": "Обучение и аттестация",
+      "count": 3
+    },
+    {
+      "id": "agents",
+      "name": "Работа агентов",
+      "count": 13
+    },
+    {
+      "id": "buyers",
+      "name": "Работа с покупателями",
+      "count": 8
+    },
+    {
+      "id": "owners",
+      "name": "Работа с собственниками",
+      "count": 11
+    },
+    {
+      "id": "systems",
+      "name": "CRM и информационные системы",
+      "count": 5
+    },
+    {
+      "id": "legal",
+      "name": "Юридическое сопровождение",
+      "count": 9
+    },
+    {
+      "id": "contracts",
+      "name": "Договоры и шаблоны",
+      "count": 38
+    },
+    {
+      "id": "marketing",
+      "name": "Маркетинг и реклама",
+      "count": 31
+    },
+    {
+      "id": "brand",
+      "name": "Бренд и фирменный стиль",
+      "count": 219
+    },
+    {
+      "id": "finance",
+      "name": "Финансы и отчётность",
+      "count": 13
+    },
+    {
+      "id": "ethics",
+      "name": "Этика и репутация",
+      "count": 4
+    },
+    {
+      "id": "events",
+      "name": "Мероприятия и жизнь сети",
+      "count": 17
+    },
+    {
+      "id": "recognition",
+      "name": "Сертификаты и достижения сети",
+      "count": 59
+    },
+    {
+      "id": "unclassified",
+      "name": "Требует классификации",
+      "count": 1
+    }
+  ]
+}

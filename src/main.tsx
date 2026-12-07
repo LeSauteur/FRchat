@@ -68,6 +68,8 @@ import {
   ToolsView,
   DocumentInfo,
 } from "./workspace/WorkspaceViews";
+import { loadLibrary, libraryDocuments } from "./lib/franchise-library.mjs";
+import { FranchiseLibrary, LibraryCards } from "./workspace/FranchiseLibrary";
 import "./styles.css";
 import "./workspace/workspace.css";
 
@@ -264,6 +266,9 @@ function App() {
   const [favoriteIds, setFavoriteIds] = useState<string[]>(loadFavorites);
   const [config, setConfig] = useState<Config | null>(null);
   const [manifest, setManifest] = useState<any>(null);
+  const [library, setLibrary] = useState<any>(null);
+  const [libraryError, setLibraryError] = useState("");
+  const [libraryAttempt, setLibraryAttempt] = useState(0);
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [sessionKey, setSessionKey] = useState<CryptoKey | null>(null);
   const [accessKey, setAccessKey] = useState<CryptoKey | null>(null);
@@ -319,6 +324,25 @@ function App() {
     }
   });
   const base = new URL("./", location.href.split("#")[0]).href;
+  useEffect(() => {
+    let active = true;
+    setLibrary(null);
+    setLibraryError("");
+    if (sessionKey && manifest)
+      loadLibrary(sessionKey, manifest.key_epoch, base)
+        .then((value) => {
+          if (active) setLibrary(value);
+        })
+        .catch(() => {
+          if (active)
+            setLibraryError(
+              "Франшизную папку не удалось загрузить. Повторите попытку или обратитесь к администратору.",
+            );
+        });
+    return () => {
+      active = false;
+    };
+  }, [sessionKey, manifest?.key_epoch, libraryAttempt]);
   function toggleFavorite(id: string) {
     const next = favoriteIds.includes(id)
       ? favoriteIds.filter((value) => value !== id)
@@ -786,6 +810,12 @@ function App() {
   const favorites = route.path === "/favorites";
   const reference = route.path === "/documents";
   const tools = route.path === "/tools";
+  const franchise =
+    route.path === "/franchise-library" ||
+    route.path.startsWith("/franchise-library/");
+  const libraryDocumentId = route.path.startsWith("/franchise-library/")
+    ? decodeURIComponent(route.path.slice("/franchise-library/".length))
+    : "";
   const filters = route.filters;
   const searching = Boolean(filters.q.trim());
   const guideResults = searching
@@ -796,7 +826,8 @@ function App() {
     ...documentCategories(snapshot),
   ];
   const missingFavorites = favoriteIds.filter(
-    (id) => !snapshot.posts.some((p) => p.id === id),
+    (id) =>
+      !id.startsWith("franchise:") && !snapshot.posts.some((p) => p.id === id),
   );
   const showMissingFavorites =
     favorites &&
@@ -842,10 +873,12 @@ function App() {
     { path: "/feed", icon: "home", label: "Новости" },
     { path: "/calendar", icon: "calendar", label: "Календарь" },
     { path: "/documents", icon: "book", label: "Документы" },
+    { path: "/franchise-library", icon: "files", label: "Франшизная папка" },
     { path: "/tools", icon: "link", label: "Инструменты" },
   ];
   const navActive = (path: string) =>
     route.path === path ||
+    (path === "/franchise-library" && franchise) ||
     (path === "/documents" && selectedInstruction !== null) ||
     (path === "/feed" && ["/", "/favorites", "/archive"].includes(route.path));
   return (
@@ -1008,6 +1041,20 @@ function App() {
                   text="Возможно, ссылка устарела. Откройте ленту или воспользуйтесь поиском."
                 />
               )
+            ) : franchise ? (
+              <FranchiseLibrary
+                library={library}
+                error={libraryError}
+                retry={() => setLibraryAttempt((x) => x + 1)}
+                filters={filters}
+                onFilters={(next: Filters) => {
+                  setRoute({ ...route, filters: next });
+                  go("/franchise-library", next);
+                }}
+                documentId={libraryDocumentId}
+                favoriteIds={favoriteIds}
+                toggle={toggleFavorite}
+              />
             ) : tools ? (
               <ToolsView snapshot={snapshot} />
             ) : reference && !searching ? (
@@ -1096,6 +1143,40 @@ function App() {
                   }}
                   calendar={calendar && !searching}
                 />
+                {favorites && !searching && (
+                  <section
+                    className="library-search-results"
+                    aria-label="Франшизная папка"
+                  >
+                    <h2>Франшизная папка</h2>
+                    {library ? (
+                      <>
+                        {libraryDocuments(
+                          library,
+                          filters.q,
+                          "",
+                          favorites ? favoriteIds : null,
+                        ).length ? (
+                          <LibraryCards
+                            library={library}
+                            query={filters.q}
+                            favorites={favorites ? favoriteIds : null}
+                            favoriteIds={favoriteIds}
+                            toggle={toggleFavorite}
+                          />
+                        ) : (
+                          <p className="muted">
+                            Подходящих документов во франшизной папке нет.
+                          </p>
+                        )}
+                      </>
+                    ) : (
+                      <p role="status">
+                        {libraryError || "Загружаем франшизную папку…"}
+                      </p>
+                    )}
+                  </section>
+                )}
                 {reference && !searching && (
                   <button
                     className="reference-files-link"
@@ -1117,6 +1198,17 @@ function App() {
                     <SearchResults
                       posts={filtered}
                       guideArticles={guideResults}
+                      libraryCount={libraryDocuments(library, filters.q).length}
+                      libraryResults={
+                        library && (
+                          <LibraryCards
+                            library={library}
+                            query={filters.q}
+                            favoriteIds={favoriteIds}
+                            toggle={toggleFavorite}
+                          />
+                        )
+                      }
                       query={filters.q}
                       categories={allCategories}
                       now={now}
@@ -1904,19 +1996,23 @@ function Feed({
 function SearchResults({
   posts,
   guideArticles,
+  libraryCount = 0,
+  libraryResults,
   query,
   categories,
   now,
   read,
 }: {
   posts: Post[];
+  libraryCount?: number;
+  libraryResults?: React.ReactNode;
   guideArticles: InstructionArticle[];
   query: string;
   categories: Category[];
   now: Date;
   read: Record<string, string>;
 }) {
-  if (!posts.length && !guideArticles.length)
+  if (!posts.length && !guideArticles.length && !libraryCount)
     return (
       <Empty
         title="Ничего не найдено"
@@ -1926,8 +2022,14 @@ function SearchResults({
   return (
     <div className="search-results">
       <p className="muted" role="status">
-        Найдено материалов: {posts.length + guideArticles.length}
+        Найдено материалов: {posts.length + guideArticles.length + libraryCount}
       </p>
+      {libraryCount > 0 && (
+        <section className="search-group library-search-results">
+          <h2>Франшизная папка</h2>
+          {libraryResults}
+        </section>
+      )}
       {guideArticles.length > 0 && (
         <section className="search-group instruction-search-results">
           <h2>Инструкция франшизы</h2>

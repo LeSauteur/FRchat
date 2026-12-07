@@ -150,6 +150,12 @@ try {
         await count(page, 1);
         await page.locator("#workspace-search").fill("с покупателем");
         await page.getByRole("button", { name: "Найти", exact: true }).click();
+        // The favorite view also has one card. Wait for navigation, otherwise a
+        // fast browser can satisfy count(1) against that previous screen.
+        await page.waitForURL(/#\/feed\?q=/);
+        await page
+          .getByRole("heading", { name: "Результаты поиска", exact: true })
+          .waitFor();
         await count(page, 1);
         assert.match(
           await page.locator(".library-card").innerText(),

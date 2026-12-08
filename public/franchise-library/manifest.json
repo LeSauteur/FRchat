@@ -2,13 +2,13 @@
   "schema": "frchat-library-manifest/1",
   "key_epoch": "4dbe6b6aa3bddab730a6477435f5e56e",
   "catalog": {
-    "path": "objects/35dbd080118d41a8f28510581a69425e4eaa5d1b74758b7f2af9654d3ed6c205.bin",
-    "sha256": "35dbd080118d41a8f28510581a69425e4eaa5d1b74758b7f2af9654d3ed6c205",
+    "path": "objects/767e618e728d49982fd0ef6b752f2ab0d843fda7ced818a79c0578b72e6e0164.bin",
+    "sha256": "767e618e728d49982fd0ef6b752f2ab0d843fda7ced818a79c0578b72e6e0164",
     "object_id": "franchise-library:catalog"
   },
   "admin_source": {
-    "path": "objects/a98ada93e3419d448e504bb35783fda36504eb2e797918a39345b90fb6fbc9f1.bin",
-    "sha256": "a98ada93e3419d448e504bb35783fda36504eb2e797918a39345b90fb6fbc9f1",
+    "path": "objects/b953a39689e8a9cb393a9d73a6774236f9f3ed509d1b7f055107073aa8393fbd.bin",
+    "sha256": "b953a39689e8a9cb393a9d73a6774236f9f3ed509d1b7f055107073aa8393fbd",
     "object_id": "franchise-library:admin-source"
   }
 }

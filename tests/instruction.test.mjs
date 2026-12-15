@@ -26,7 +26,7 @@ test("approved guide includes all twelve sections and the three current public c
     12,
   );
   assert.equal(instruction.groups.length, 43);
-  assert.equal(instruction.offices.length, 68);
+  assert.equal(instruction.offices.length, 67);
   assert.equal(instruction.contacts.length, 19);
   assert.doesNotMatch(
     JSON.stringify(instruction),
@@ -55,7 +55,7 @@ test("catalog and global search find exact business terms, contact names, groups
     ),
   );
   assert.equal(instructionArticles("synthetic-monthly-report.csv").length, 0);
-  assert.ok(instructionMatches("Плешаков Тимур Фото- и видеосъёмка", "съемка"));
+  assert.ok(instructionMatches("Тимур Плешаков Фото- и видеосъёмка", "съемка"));
   assert.ok(instructionMatches("+79287741010", "928 774"));
   assert.ok(instructionMatches("г. Шахты, ул. Маяковского", "Шахты", true));
   assert.equal(instructionMatches("Каменск-Шахтинский", "Шахты", true), false);
@@ -150,7 +150,7 @@ test("registration retains the complete checklist, deadlines and exact copyable 
   assert.ok(
     instruction.contacts.some(
       (contact) =>
-        contact.name === "Поползина Екатерина" &&
+        contact.name === "Екатерина Поползина" &&
         contact.phones.includes("+79287741010"),
     ),
   );

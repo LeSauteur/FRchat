@@ -141,11 +141,11 @@ try {
         await page.getByLabel("Найти контакт", { exact: true }).fill("съемка");
         await expectCount(page, ".instruction-person", 1);
         await page
-          .getByRole("heading", { name: "Плешаков Тимур", exact: true })
+          .getByRole("heading", { name: "Тимур Плешаков", exact: true })
           .waitFor();
         await page.getByLabel("Найти контакт", { exact: true }).fill("928 774");
         await page
-          .getByRole("heading", { name: "Поползина Екатерина", exact: true })
+          .getByRole("heading", { name: "Екатерина Поползина", exact: true })
           .waitFor();
         await page.reload();
         assert.equal(
@@ -153,7 +153,7 @@ try {
           "928 774",
         );
         await page
-          .getByRole("heading", { name: "Поползина Екатерина", exact: true })
+          .getByRole("heading", { name: "Екатерина Поползина", exact: true })
           .waitFor();
         await page
           .getByLabel("Поиск по всему пространству", { exact: true })

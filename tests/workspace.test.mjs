@@ -11,6 +11,7 @@ import {
   validateDocument,
   SETTINGS_ID,
   upcomingActions,
+  importantPosts,
 } from "../src/lib/workspace.mjs";
 import { filterPosts } from "../src/lib/filters.mjs";
 import { validateSnapshot, importSeed } from "../src/lib/model.mjs";
@@ -25,6 +26,35 @@ import {
   moscowStamp,
 } from "../src/lib/writer.mjs";
 import { decryptBytes, decodeJson } from "../src/lib/crypto.mjs";
+test("важное: закреплённые и свежие впереди, архив и документы исключены", () => {
+  const make = (id, created, extra = {}) => ({
+    ...contentPost({ id: "admin", label: "Тест" }, id, created),
+    type: "post",
+    state: "active",
+    priority: "important",
+    ...extra,
+  });
+  const posts = [
+    make("old-important", "2026-09-01T10:00:00+03:00"),
+    make("archived-pinned", "2026-12-15T10:00:00+03:00", {
+      pinned: true,
+      expires_at: "2026-12-16T00:00:00+03:00",
+    }),
+    make("new-pinned", "2026-12-14T10:00:00+03:00", { pinned: true }),
+    make("old-pinned", "2026-12-10T10:00:00+03:00", { pinned: true }),
+    make("document", "2026-12-16T10:00:00+03:00", {
+      pinned: true,
+      type: "reference",
+    }),
+  ];
+  assert.deepEqual(
+    importantPosts(posts, new Date("2026-12-16T12:00:00+03:00")).map(
+      (p) => p.id,
+    ),
+    ["new-pinned", "old-pinned"],
+  );
+  assert.equal(posts[0].id, "old-important");
+});
 test("existing snapshots need no migration; documents are permanent, searchable and settings never enter news/search/favorites", () => {
   const at = moscowStamp(),
     identity = { id: "admin", label: "Synthetic" };

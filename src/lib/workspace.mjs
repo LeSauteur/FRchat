@@ -1,8 +1,23 @@
 import { REFERENCE_CATEGORIES, isReference } from "./reference.mjs";
-import { matchesQuery } from "./search.mjs";
+import { comparePublicationTime, matchesQuery } from "./search.mjs";
 import { DAY, dateEnd, occurrences, postStatus } from "./dates.mjs";
 export const SETTINGS_ID = "frchat-workspace-settings";
 export const isWorkspaceSettings = (p) => p.id === SETTINGS_ID;
+export function importantPosts(posts, now = new Date()) {
+  return posts
+    .filter(
+      (p) =>
+        !isReference(p) &&
+        p.state === "active" &&
+        !postStatus(p, now).archive &&
+        (p.priority !== "normal" || p.pinned),
+    )
+    .sort(
+      (a, b) =>
+        Number(b.pinned) - Number(a.pinned) || comparePublicationTime(a, b),
+    )
+    .slice(0, 2);
+}
 export const DEFAULT_DOCUMENT_CATEGORIES = [
   ...REFERENCE_CATEGORIES,
   { id: "document-contracts", name: "Договоры и бланки" },

@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import type { Post, Snapshot, FileEntry } from "../types";
-import { dateLabel, deadlineStatus, isHot, postStatus } from "../lib/dates.mjs";
+import { dateLabel, deadlineStatus, isHot } from "../lib/dates.mjs";
 import {
   documentCategories,
   documents,
+  importantPosts,
   upcomingActions,
   workspaceSettings,
 } from "../lib/workspace.mjs";
@@ -102,15 +103,7 @@ export function WorkSummary({
   snapshot: Snapshot;
   now: Date;
 }) {
-  const important = snapshot.posts
-    .filter(
-      (p) =>
-        p.type !== "reference" &&
-        p.state === "active" &&
-        !postStatus(p, now).archive &&
-        (p.priority !== "normal" || p.pinned),
-    )
-    .slice(0, 2);
+  const important: Post[] = importantPosts(snapshot.posts, now);
   const hot = snapshot.posts.filter((p) => isHot(p, now)).length;
   return (
     <section className="work-summary" aria-label="Рабочая сводка">

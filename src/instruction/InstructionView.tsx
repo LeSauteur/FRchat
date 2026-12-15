@@ -52,7 +52,7 @@ export function InstructionShortcuts() {
           "К кому обратиться с вопросом",
         ],
         ["groups", "Группы MAX", "43 рабочих чата и рассылки"],
-        ["offices", "Офисы сети", "68 действующих офисов"],
+        ["offices", "Офисы сети", "67 действующих офисов"],
       ].map(([slug, title, description]) => (
         <a key={slug} href={instructionHref(slug)}>
           <strong>{title}</strong>

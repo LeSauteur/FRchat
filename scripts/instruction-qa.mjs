@@ -141,11 +141,11 @@ try {
         await page.getByLabel("Найти контакт", { exact: true }).fill("съемка");
         await expectCount(page, ".instruction-person", 1);
         await page
-          .getByRole("heading", { name: "Плешаков Тимур", exact: true })
+          .getByRole("heading", { name: "Тимур Плешаков", exact: true })
           .waitFor();
         await page.getByLabel("Найти контакт", { exact: true }).fill("928 774");
         await page
-          .getByRole("heading", { name: "Поползина Екатерина", exact: true })
+          .getByRole("heading", { name: "Екатерина Поползина", exact: true })
           .waitFor();
         await page.reload();
         assert.equal(
@@ -153,7 +153,7 @@ try {
           "928 774",
         );
         await page
-          .getByRole("heading", { name: "Поползина Екатерина", exact: true })
+          .getByRole("heading", { name: "Екатерина Поползина", exact: true })
           .waitFor();
         await page
           .getByLabel("Поиск по всему пространству", { exact: true })
@@ -220,10 +220,10 @@ try {
           .getByRole("button", { name: "Офисы Павла Орлова", exact: true })
           .click();
         await page.getByLabel("Найти офис", { exact: true }).fill("");
-        await expectCount(page, ".instruction-person", 9);
+        await expectCount(page, ".instruction-person", 8);
         await page.reload();
         await page.getByLabel("Найти офис", { exact: true }).waitFor();
-        await expectCount(page, ".instruction-person", 9);
+        await expectCount(page, ".instruction-person", 8);
         await page.goto(url + "#/documents/instruction/registration");
         await page.getByRole("checkbox", { name: "ИНН", exact: true }).check();
         await page.getByText("Готово 1 из 6", { exact: true }).waitFor();
@@ -332,14 +332,14 @@ try {
         await page.locator(".instruction-card").click();
         await page
           .getByRole("heading", {
-            name: "Лилекина Инна Сергеевна",
+            name: "Инна Лилекина",
             exact: true,
           })
           .waitFor();
         await reloadAdmin(page);
         await page
           .getByRole("heading", {
-            name: "Лилекина Инна Сергеевна",
+            name: "Инна Лилекина",
             exact: true,
           })
           .waitFor();

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "classification": "already-public",
-  "reviewed_on": "2026-11-19",
+  "reviewed_on": "2026-12-15",
   "source_url": "https://lesauteur.github.io/Instrukciya/",
   "source_revision": "45925e3d1f3a92942a00c5df75ac0ef35c225045",
-  "bundle_sha256": "44f55130d0cd556c7c69eb4143b5189721609510bbe126a3e1829a38294f304b",
+  "bundle_sha256": "325748a90b882bb54dacef99b6e058f88bdd8c9314bc0bd2a4ef2e6b28ff68a6",
   "counts": {
     "articles": 12,
-    "offices": 68,
+    "offices": 67,
     "groups": 43,
     "contacts": 19,
     "files": 3
@@ -62,5 +62,6 @@
       "sha256": "7eb005d77d81cb32d920d457654847d1e5215be6eabd1e4a25bea29d3f243c96",
       "comparison": "bytes"
     }
-  ]
+  ],
+  "local_update": "2026-12-15: employee names, Timur role and office directory corrected in FRchat; source_revision and source_files describe the original import."
 }
